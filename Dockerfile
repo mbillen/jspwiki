@@ -1,11 +1,11 @@
 #
 # use multi-platform tomcat image (https://github.com/docker-library/official-images/blob/master/library/tomcat)
-FROM tomcat:9.0-jdk17-temurin
+FROM tomcat:11-jdk25-temurin
 
 WORKDIR $CATALINA_HOME
 
-ARG JSPWIKI_VERSION=2.12.5
-ARG JSPWIKI_PAGES_VERSION=2.12.5
+ARG JSPWIKI_VERSION=3.0.0
+ARG JSPWIKI_PAGES_VERSION=3.0.0
 
 #
 # set default environment entries to configure jspwiki
@@ -30,7 +30,7 @@ RUN set -x \
  && export DEBIAN_FRONTEND=noninteractive \
  && apt update \
  && apt upgrade -y \
- && apt install --fix-missing --quiet --yes unzip
+ && apt install --fix-missing --quiet --yes wget unzip
 
 #
 # install jspwiki
@@ -47,7 +47,7 @@ RUN set -x \
  && unzip -q -d $CATALINA_HOME/webapps/ROOT /tmp/JSPWiki.war \
  && rm /tmp/JSPWiki.war \
 # download and deploy wiki pages
- && wget -O /tmp/wikipages.zip -nv https://archive.apache.org/dist/jspwiki/${JSPWIKI_PAGES_VERSION}/wikipages/jspwiki-wikipages-de-${JSPWIKI_PAGES_VERSION}-jspwiki.zip \
+ && wget -O /tmp/wikipages.zip -nv https://dlcdn.apache.org/jspwiki/${JSPWIKI_PAGES_VERSION}/wikipages/jspwiki-wikipages-de-${JSPWIKI_PAGES_VERSION}-jspwiki.zip \
  && unzip -q -d /tmp /tmp/wikipages.zip \
  && mv /tmp/jspwiki-wikipages-de-*/* /var/jspwiki/pages/ \
  && rm -rf /tmp/jspwiki-wikipages-de-*
