@@ -52,7 +52,7 @@ jspwiki
 ## Changes to the official [Docker image](https://jspwiki-wiki.apache.org/Wiki.jsp?page=Docker)
 
 * changed directory structure (see above)
-* modified policy to prevent page modifications without being authorized (except sandbox)
+* moved jspwiki.policy to jspiki/etc directory (allows for subsequent modification)
 * added InterWiki links for *Lotus Notes* and *AdBlock Plus*
 * completely disabled cache for `BasicAttachmentProvider`
 * using German default pages (can be replaced by any other language)
