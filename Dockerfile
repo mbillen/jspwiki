@@ -50,7 +50,11 @@ RUN set -x \
  && wget -O /tmp/wikipages.zip -nv https://dlcdn.apache.org/jspwiki/${JSPWIKI_PAGES_VERSION}/wikipages/jspwiki-wikipages-de-${JSPWIKI_PAGES_VERSION}-jspwiki.zip \
  && unzip -q -d /tmp /tmp/wikipages.zip \
  && mv /tmp/jspwiki-wikipages-de-*/* /var/jspwiki/pages/ \
- && rm -rf /tmp/jspwiki-wikipages-de-*
+ && rm -rf /tmp/jspwiki-wikipages-de-* \
+# move jspwiki.policy to /var/jspwiki/etc
+ && mv $CATALINA_HOME/webapps/ROOT/WEB-INF/jspwiki.policy /var/jspwiki/etc \
+ && ln -s /var/jspwiki/etc/jspwiki.policy $CATALINA_HOME/webapps/ROOT/WEB-INF/jspwiki.policy \
+ && sed -i 's/<Context>/<Context>\n    <Resources allowLinking="true" \/>/' $CATALINA_HOME/conf/context.xml
 
 #
 # copy configuration files to CATALINA_HOME
