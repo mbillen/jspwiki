@@ -4,8 +4,8 @@ FROM tomcat:11-jdk25-temurin
 
 WORKDIR $CATALINA_HOME
 
-ARG JSPWIKI_VERSION=3.0.0
-ARG JSPWIKI_PAGES_VERSION=3.0.0
+ARG JSPWIKI_VERSION=3.0.1
+ARG JSPWIKI_PAGES_VERSION=3.0.1
 
 #
 # set default environment entries to configure jspwiki
